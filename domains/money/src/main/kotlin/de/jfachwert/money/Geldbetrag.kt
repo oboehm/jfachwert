@@ -226,11 +226,14 @@ open class Geldbetrag @JvmOverloads constructor(betrag: Number, currency: Curren
      * und den gleichen Betrag haben. Im Unterschied zu [.equals]
      * muessen die Betraege exakt gleich sein.
      *
-     * @param other der andere Geldbetrag oder MonetaryAmount
-     * @return true, falls Waehrung und Betrag gleich ist
+     * @param other der andere Geldbetrag oder MonetaryAmount (darf null sein)
+     * @return true, falls Waehrung und Betrag gleich ist; false falls other null ist
      * @throws MonetaryException wenn die Waehrungen nicht uebereinstimmen
      */
-    override fun isEqualTo(other: MonetaryAmount): Boolean {
+    override fun isEqualTo(other: MonetaryAmount?): Boolean {
+        if (other == null) {
+            return false
+        }
         checkCurrency(other)
         return isNumberEqualTo(other.number)
     }

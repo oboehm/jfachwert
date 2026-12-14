@@ -144,6 +144,14 @@ public final class GeldbetragTest extends FachwertTest {
     }
 
     /**
+     * Tesfall fuer Issue #39.
+     */
+    @Test
+    public void testIsEqualsNull() {
+        assertFalse(Geldbetrag.ONE.isEqualTo(null));
+    }
+
+    /**
      * Geldbetraege, die gleich auf dem Ausdruck erscheinen, sollen auch als
      * gleich angesehen werden, ohne Beruecksichtigung von Rundingsdifferenzen.
      * Wenn man es exakt will, kann man auf
