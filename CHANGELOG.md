@@ -13,8 +13,13 @@ Aus Gründen der Übersichtlichkeit sind bei älteren Versionen die einzelnen Pa
 ### Changed
 - Klassen im validation-Modul an Packagestrukutur von `jakarta.validaion-api` angepasst
 - von Gradle 8 auf Gradle 9 aktualisiert
+- Dependencies aktualisiert: Kotlin 2.5.0, Jackson 3.3.1, JUnit 5.14.5, commons-lang3 3.22.0,
+  SLF4J 2.0.20, PatternTesting 2.6.0 sowie Maven-Plugins (Compiler 3.16.0, Enforcer 3.7.0,
+  JaCoCo 0.8.16, CycloneDX 2.9.3, Sonar 3.11.0.3922)
 ### Fixed
 - Prüfung der Prüfziffer für IK jetzt nicht mehr auf 26xxxxxxx und 34xxxxxxx beschränkt
+- Maven-Build: Dokka-Plugin verwendet eigene Version 2.3.1 (vorher die nicht existierende
+  Kotlin-Version)
 
 ## [6.8.1] - 2026-08-12
 ### Added
@@ -27,6 +32,10 @@ Aus Gründen der Übersichtlichkeit sind bei älteren Versionen die einzelnen Pa
 - validateStrict(..)-Methode im IK.Validator, die fuer alle Klassifikationen die Pruefziffer ueberprueft
 ### Fixed
 - spezielle Hochkommatas (aus General Punctuation) für ASCII oder ISO-8859-1 nach `'` bzw. `"` konvertiert
+- Modul money: NPE in `Geldbetrag.isEqualTo(..)` fixed
+  ([#39](https://github.com/oboehm/jfachwert/issues/39))
+### Removed
+- Modul money: veraltetes bank-Package entfernt, nur noch money-Package vorhanden
 
 ## [6.7.1] - 2026-07-02
 ### Added
