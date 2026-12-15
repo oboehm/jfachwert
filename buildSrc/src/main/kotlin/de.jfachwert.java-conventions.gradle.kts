@@ -99,10 +99,10 @@ tasks {
         }
     }
 
-    assemble {
-        dependsOn("cyclonedxDirectBom")
-    }
-
+    // Die SBOMs (CycloneDX) werden bewusst nicht an 'assemble' gehaengt, da
+    // deren Up-to-date-Pruefung bei jedem Build den kompletten
+    // Abhaengigkeitsgraphen aufloest (siehe doc/README.adoc). Sie werden
+    // stattdessen bei Bedarf mit ':cyclonedxBom' bzw. beim Publizieren erzeugt.
     java {
         toolchain {
             languageVersion.set(JavaLanguageVersion.of(17))

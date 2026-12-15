@@ -11,12 +11,10 @@ plugins {
     id("de.jfachwert.java-conventions")
 }
 
-// Aggregierte SBOM (CycloneDX) aller Module im Root erzeugen.
-// Die SBOMs pro Modul (cyclonedxDirectBom) und das Anhaengen an die
-// Publikation sind im Konventions-Plugin (buildSrc) konfiguriert.
-tasks.named("assemble") {
-    dependsOn("cyclonedxBom")
-}
+// Die aggregierte SBOM (CycloneDX) aller Module wird bei Bedarf mit
+// './gradlew :cyclonedxBom' erzeugt. Sie ist bewusst nicht an 'assemble'
+// gekoppelt, weil die Up-to-date-Pruefung der SBOM-Tasks sonst bei jedem
+// Build den kompletten Abhaengigkeitsgraphen aufloest.
 
 // s. https://asciidoctor.github.io/asciidoctor-gradle-plugin/development-3.x/user-guide/
 tasks.asciidoctor {

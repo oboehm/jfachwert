@@ -28,6 +28,33 @@ auf GitHub an.
 
 
 
+== SBOMs (CycloneDX)
+
+Die SBOMs (Software Bill of Materials) werden mit dem CycloneDX-Gradle-Plugin
+erzeugt. Sie sind bewusst **nicht** an `assemble` gekoppelt, weil die
+Up-to-date-Prüfung der SBOM-Tasks bei jedem Build den kompletten
+Abhängigkeitsgraphen aller Module auflöst und den Build dadurch um mehrere
+Sekunden verlangsamt.
+
+.SBOM-Kommandos
+|===
+|Zweck |Kommando |Ergebnis
+
+|SBOMs aller Module (aggregiert)
+|`./gradlew :cyclonedxBom --no-configuration-cache`
+|link:../build/reports/cyclonedx/bom.json[bom.json] bzw. bom.xml im Wurzelverzeichnis; mit Doppelpunkt aufrufen, da `./gradlew cyclonedxBom` die Aggregation in allen Modulen ausführen würde
+
+|SBOM eines einzelnen Moduls
+|`./gradlew :money:cyclonedxDirectBom --no-configuration-cache`
+|`domains/money/build/reports/cyclonedx-direct/bom.json` bzw. bom.xml
+
+|SBOMs beim Publizieren
+|`./gradlew publishToMavenLocal` bzw. `./gradlew publishToSonatype`
+|Die SBOMs der Module werden automatisch erzeugt und mit dem Classifier `cyclonedx` mitveröffentlicht
+|===
+
+
+
 == GitFlow-Branching
 
 Entwickelt wird nach der GitFlow-Branching-Strategie. D.h. die eigentliche
@@ -60,6 +87,10 @@ Danach "-SNAPSHOT" von der Version in link:../buildSrc/src/main/kotlin/de.jfachw
 |alle Artefakte bauen (gradle)
 |./gradlew -Dorg.gradle.jvmargs="-Xmx768m -XX:MaxMetaspaceSize=512m" clean assemble jar sourceJar javadocJar sign --no-configuration-cache
 |ab v6 ist der Bau nur noch mit Gradle möglich, da das maven-dokka-plugin keine Maven-Module unterstützt
+
+|SBOMs prüfen (gradle)
+|`./gradlew :cyclonedxBom --no-configuration-cache`
+|Erzeugt die aggregierte SBOM unter link:../build/reports/cyclonedx/[build/reports/cyclonedx]; die SBOMs der Module entstehen beim Publizieren automatisch (Classifier `cyclonedx`)
 
 |Release lokal deployen (gradle)
 |./gradlew publishToMavenLocal --no-configuration-cache
