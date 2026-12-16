@@ -128,4 +128,12 @@ public final class EMailAdresseTest extends AbstractFachwertTest<String, Text> {
         assertEquals("John-Smith", smith.getDisplayname());
     }
 
+    @Test
+    public void testTooLongEmailAdresse() {
+        String zuLang = "a.".repeat(2000) + "@example.com";
+        assertThrows(IllegalArgumentException.class, () -> EMailAdresse.of(zuLang));
+        EMailAdresse invalid = new EMailAdresse(zuLang, new NullValidator<>());
+        assertFalse(invalid.isValid());
+    }
+
 }

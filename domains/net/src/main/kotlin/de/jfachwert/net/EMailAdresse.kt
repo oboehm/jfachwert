@@ -223,11 +223,15 @@ open class EMailAdresse
          * @return die validierte E-Mail-Adresse (zur Weiterverarbeitung)
          */
         override fun validate(value: String): String {
-            val matcher = addressPattern.matcher(value)
-            if (matcher.matches()) {
+            if (value.length <= MAX_LENGTH && addressPattern.matcher(value).matches()) {
                 return value
             }
             throw InvalidValueException(value, "email_address")
+        }
+
+        companion object {
+            /** Maximale Laenge einer E-Mail-Adresse laut RFC 5321. */
+            private const val MAX_LENGTH = 254
         }
 
     }
