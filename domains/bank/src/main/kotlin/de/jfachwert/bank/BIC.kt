@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,7 +21,6 @@ import de.jfachwert.KSimpleValidator
 import de.jfachwert.Text
 import de.jfachwert.pruefung.NullValidator
 import de.jfachwert.pruefung.exception.InvalidLengthException
-import org.apache.commons.lang3.StringUtils
 import java.util.*
 
 /**
@@ -42,13 +41,13 @@ import java.util.*
  *
  * @author oliver (ob@aosd.de)
  */
-open class BIC
 /**
  * Hierueber wird eine neue BIC angelegt.
  *
  * @param code      eine 11- oder 14-stellige BIC
  * @param validator zum Pruefen der BIC (optional)
  */
+open class BIC
 @JvmOverloads constructor(code: String, validator: KSimpleValidator<String> = VALIDATOR) : Text(code, validator) {
 
     override fun isValid(): Boolean {
@@ -68,7 +67,7 @@ open class BIC
          * @return die validierte BIC (zur Weiterverarbeitung)
          */
         override fun validate(value: String): String {
-            val normalized = StringUtils.trim(value)
+            val normalized = value.trim()
             val allowedLengths = Arrays.asList(8, 11, 14)
             if (!allowedLengths.contains(normalized.length)) {
                 throw InvalidLengthException(normalized, allowedLengths)
