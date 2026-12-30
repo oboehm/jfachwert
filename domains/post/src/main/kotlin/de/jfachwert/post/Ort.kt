@@ -244,7 +244,7 @@ open class Ort
                 try {
                     val plz = PLZ.Validator().validate(StringUtils.substringBefore(input, " "))
                     splitted[0] = plz
-                    splitted[1] = StringUtils.substringAfter(input, " ").trim { it <= ' ' }
+                    splitted[1] = input.substringAfter(" ", "").trim { it <= ' ' }
                 } catch (ex: ValidationException) {
                     log.log(Level.FINE, "keine PLZ in '$name' gefunden.")
                     log.log(Level.FINER, "Details:", ex)

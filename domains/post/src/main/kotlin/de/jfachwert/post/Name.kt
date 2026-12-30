@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2026 by Oliver Boehm
+ * Copyright (c) 2019-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,7 +31,6 @@ import java.util.*
  * @author oboehm
  * @since 2.1 (19.02.2019)
  */
-open class Name
 /**
  * Erzeugt einen Namen. Erwartet wird ein einzelner Name, oder
  * "Nachname, Vorname".
@@ -39,6 +38,7 @@ open class Name
  * @param name,     z.B. "Duck, Donald"
  * @param validator Validator fuer die Ueberpruefung
  */
+open class Name
 @JvmOverloads constructor(name: String, validator: KSimpleValidator<String> = VALIDATOR) : Text(name, validator) {
 
     /**
@@ -67,7 +67,7 @@ open class Name
         get() {
             var vorname = code
             vorname = if (vorname.contains(",")) {
-                StringUtils.substringAfter(code, ",").trim { it <= ' ' }
+                code.substringAfter(",", "").trim { it <= ' ' }
             } else {
                 namensListe[0]
             }

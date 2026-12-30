@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -172,12 +172,12 @@ open class Bankverbindung
         private fun split(bankverbindung: String): Array<Any?> {
             val splitted = arrayOfNulls<String>(3)
             splitted[0] = stripSeparator(StringUtils.substringBefore(bankverbindung, "IBAN"))
-            splitted[1] = stripSeparator(StringUtils.substringAfter(bankverbindung, "IBAN"))
+            splitted[1] = stripSeparator(bankverbindung.substringAfter("IBAN", ""))
             if (StringUtils.isBlank(splitted[1])) {
                 throw LocalizedIllegalArgumentException(bankverbindung, "bank_account")
             }
             if (splitted[1]!!.contains("BIC")) {
-                splitted[2] = stripSeparator(StringUtils.substringAfter(splitted[1], "BIC"))
+                splitted[2] = stripSeparator(splitted[1]!!.substringAfter("BIC", ""))
                 splitted[1] = stripSeparator(StringUtils.substringBefore(splitted[1], "BIC"))
             } else {
                 splitted[2] = ""

@@ -273,7 +273,7 @@ open class PLZ : Text {
         private fun getPostleitZahl(plz: String): String {
             return if (!hasLandeskennung(plz)) {
                 plz
-            } else StringUtils.substringAfter(toLongString(plz), "-")
+            } else toLongString(plz).substringAfter("-", "")
         }
 
         private fun toLongString(plz: String): String {

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2024 by Oliver Boehm
+ * Copyright (c) 2018-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,7 +17,6 @@
  */
 package de.jfachwert.money;
 
-import org.apache.commons.lang3.StringUtils;
 import org.hamcrest.MatcherAssert;
 import org.javamoney.moneta.Money;
 import org.javamoney.moneta.convert.IMFRateProvider;
@@ -121,7 +120,8 @@ public class GeldbetragIT implements JSR354TestConfiguration {
         Path resultsFile = Paths.get("target", "tck-results.txt");
         List<String> lines = Files.readAllLines(resultsFile);
         String testsFailedLine = lines.get(lines.size() - 1);
-        String n = StringUtils.substringAfter(testsFailedLine, ":").trim();
+        int colon = testsFailedLine.indexOf(':');
+        String n = (colon < 0 ? "" : testsFailedLine.substring(colon + 1)).trim();
         return Integer.parseInt(n);
     }
 

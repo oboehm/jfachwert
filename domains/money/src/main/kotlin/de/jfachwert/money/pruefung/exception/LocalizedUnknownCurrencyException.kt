@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022 by Oliver Boehm
+ * Copyright (c) 2019-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,6 @@
 package de.jfachwert.money.pruefung.exception
 
 import de.jfachwert.pruefung.exception.LocalizedException
-import org.apache.commons.lang3.StringUtils
 import javax.money.UnknownCurrencyException
 
 /**
@@ -53,7 +52,7 @@ open class LocalizedUnknownCurrencyException : UnknownCurrencyException, Localiz
      * @return lokalisierte Beschreibung
      */
     override fun getLocalizedMessage(): String {
-        val code = StringUtils.substringAfter(super.message, ":")
+        val code = super.message.orEmpty().substringAfter(":", "")
         return getLocalizedString("unknown_currency_code") + ":" + code
     }
 

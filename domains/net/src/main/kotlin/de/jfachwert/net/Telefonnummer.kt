@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -59,7 +59,6 @@ import java.util.regex.Pattern
  * @author oboehm
  * @since 0.5 (04.09.2017)
  */
-open class Telefonnummer
 /**
  * Legt eine Instanz einer Telefonnummer an. Dieser Konstruktor ist
  * hauptsaechlich fuer abgeleitete Klassen gedacht, die ihre eigene
@@ -69,6 +68,7 @@ open class Telefonnummer
  * @param nummer    eine gueltige Telefonnummer, z.B. "+49 30 12345-67"
  * @param validator SimpleValidator zur Adressen-Validierung
  */
+open class Telefonnummer
 @JvmOverloads constructor(nummer: String, validator: KSimpleValidator<String> = VALIDATOR) : Text(normalize(nummer), validator) {
 
     /**
@@ -147,7 +147,7 @@ open class Telefonnummer
     val rufnummer: Telefonnummer
         get() {
             val inlandsnummer = RegExUtils.replaceAll(inlandsnummer.toString(), "[ /]+", " ")
-            return Telefonnummer(StringUtils.substringAfter(inlandsnummer, " ").replace(" ".toRegex(), ""))
+            return Telefonnummer(inlandsnummer.substringAfter(" ", "").replace(" ".toRegex(), ""))
         }
 
     /**
