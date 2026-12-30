@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,6 @@ import de.jfachwert.Text
 import de.jfachwert.pruefung.exception.InvalidValueException
 import de.jfachwert.pruefung.exception.LocalizedIllegalArgumentException
 import org.apache.commons.lang3.Range
-import org.apache.commons.lang3.StringUtils
 import java.util.*
 import java.util.regex.Pattern
 
@@ -37,13 +36,13 @@ import java.util.regex.Pattern
  * @author oboehm
  * @since 0.4 (08.08.2017)
  */
-open class Domainname
 /**
  * Legt eine Instanz an.
  *
  * @param name      gueltiger Domain-Name
  * @param validator zur Pruefung
  */
+open class Domainname
 @JvmOverloads constructor(name: String, validator: KSimpleValidator<String> = VALIDATOR) : Text(name.trim { it <= ' ' }.lowercase(), validator) {
 
     /**
@@ -52,7 +51,7 @@ open class Domainname
      * @return z.B. "de"
      */
     val tLD: Domainname
-        get() = Domainname(StringUtils.substringAfterLast(code, "."))
+        get() = Domainname(code.substringAfterLast(".", ""))
 
     /**
      * Waehrend die Top-Level-Domain die oberste Ebende wie "de" ist, ist die

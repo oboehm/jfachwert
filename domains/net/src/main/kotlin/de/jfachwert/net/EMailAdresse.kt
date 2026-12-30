@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -41,7 +41,6 @@ import java.util.regex.Pattern
  * @author oboehm
  * @since 0.3 (23.06.2017)
  */
-open class EMailAdresse
 /**
  * Legt eine Instanz einer EMailAdresse an. Der Validator ist
  * hauptsaechlich fuer abgeleitete Klassen gedacht, die ihre eigene
@@ -51,6 +50,7 @@ open class EMailAdresse
  * @param emailAdresse eine gueltige Adresse, z.B. "max@mustermann.de"
  * @param validator    SimpleValidator zur Adressen-Validierung
  */
+open class EMailAdresse
 @JvmOverloads constructor(emailAdresse: String, validator: KSimpleValidator<String> = VALIDATOR) : Text(validator.verify(emailAdresse)) {
 
     /**
@@ -106,7 +106,7 @@ open class EMailAdresse
      * @return z.B. "fachwert.de"
      */
     val domainPart: Domainname
-        get() = Domainname(StringUtils.substringAfterLast(email, "@"))
+        get() = Domainname(email.substringAfterLast("@", ""))
 
     /**
      * Liefert den Namensanteil der Email-Adresse als [Name] zurueck.
