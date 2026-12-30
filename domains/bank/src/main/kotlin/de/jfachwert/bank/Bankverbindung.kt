@@ -171,14 +171,14 @@ open class Bankverbindung
 
         private fun split(bankverbindung: String): Array<Any?> {
             val splitted = arrayOfNulls<String>(3)
-            splitted[0] = stripSeparator(StringUtils.substringBefore(bankverbindung, "IBAN"))
+            splitted[0] = stripSeparator(bankverbindung.substringBefore("IBAN"))
             splitted[1] = stripSeparator(bankverbindung.substringAfter("IBAN", ""))
             if (StringUtils.isBlank(splitted[1])) {
                 throw LocalizedIllegalArgumentException(bankverbindung, "bank_account")
             }
             if (splitted[1]!!.contains("BIC")) {
                 splitted[2] = stripSeparator(splitted[1]!!.substringAfter("BIC", ""))
-                splitted[1] = stripSeparator(StringUtils.substringBefore(splitted[1], "BIC"))
+                splitted[1] = stripSeparator(splitted[1]!!.substringBefore("BIC"))
             } else {
                 splitted[2] = ""
             }

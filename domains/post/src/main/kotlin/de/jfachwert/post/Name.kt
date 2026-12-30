@@ -50,7 +50,7 @@ open class Name
         get() {
             var nachname = code
             nachname = if (nachname.contains(",")) {
-                StringUtils.substringBefore(code, ",").trim { it <= ' ' }
+                code.substringBefore(",").trim { it <= ' ' }
             } else {
                 val namensliste = namensListe
                 namensliste[namensliste.size - 1]

@@ -24,7 +24,6 @@ import de.jfachwert.pruefung.LengthValidator
 import de.jfachwert.pruefung.NullValidator
 import de.jfachwert.pruefung.exception.LocalizedIllegalArgumentException
 import de.jfachwert.pruefung.exception.ValidationException
-import org.apache.commons.lang3.StringUtils
 import tools.jackson.databind.annotation.JsonSerialize
 import tools.jackson.databind.ser.std.ToStringSerializer
 import java.util.*
@@ -242,7 +241,7 @@ open class Ort
             val splitted = arrayOf("", input)
             if (input.contains(" ")) {
                 try {
-                    val plz = PLZ.Validator().validate(StringUtils.substringBefore(input, " "))
+                    val plz = PLZ.Validator().validate(input.substringBefore(" "))
                     splitted[0] = plz
                     splitted[1] = input.substringAfter(" ", "").trim { it <= ' ' }
                 } catch (ex: ValidationException) {
