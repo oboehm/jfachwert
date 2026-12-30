@@ -384,7 +384,7 @@ open class Adresse
         }
 
         private fun split(adresse: String): Array<String> {
-            val lines = StringUtils.trimToEmpty(adresse).split("[,\\n$]".toRegex()).toTypedArray()
+            val lines = adresse.trim().split("[,\\n$]".toRegex()).toTypedArray()
             if (lines.size != 2) {
                 throw LocalizedIllegalArgumentException(adresse, "address")
             }

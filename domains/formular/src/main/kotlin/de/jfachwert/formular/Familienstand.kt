@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,6 @@
 package de.jfachwert.formular
 
 import de.jfachwert.KFachwert
-import org.apache.commons.lang3.StringUtils
 
 /**
  * Der Familienstand gehoert in Deutschland zu den Personenstandsdaten einer
@@ -101,7 +100,7 @@ enum class Familienstand(val schluessel: String, private val text: String) : KFa
          */
         @JvmStatic
         fun of(schluessel: String): Familienstand {
-            val normalized = StringUtils.trimToEmpty(schluessel)
+            val normalized = schluessel.trim()
             return if (normalized.length == 2) {
                 findSchluessel(normalized)
             } else {
@@ -110,7 +109,7 @@ enum class Familienstand(val schluessel: String, private val text: String) : KFa
         }
 
         private fun findSchluessel(schluessel: String): Familienstand {
-            for (familienstand in values()) {
+            for (familienstand in entries) {
                 if (familienstand.schluessel.equals(schluessel, ignoreCase = true)) {
                     return familienstand
                 }
@@ -119,7 +118,7 @@ enum class Familienstand(val schluessel: String, private val text: String) : KFa
         }
 
         private fun findText(text: String): Familienstand {
-            for (familienstand in values()) {
+            for (familienstand in entries) {
                 if (familienstand.text.equals(text, ignoreCase = true)) {
                     return familienstand
                 }

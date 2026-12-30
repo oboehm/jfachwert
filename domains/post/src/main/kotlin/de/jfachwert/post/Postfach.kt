@@ -362,7 +362,7 @@ open class Postfach : KFachwert {
         }
 
         private fun split(postfach: String): Array<String> {
-            val lines = StringUtils.trimToEmpty(postfach).split("[,\\n$]".toRegex()).toTypedArray()
+            val lines = postfach.trim().split("[,\\n$]".toRegex()).toTypedArray()
             var splitted = arrayOf("", lines[0])
             if (lines.size == 2) {
                 splitted = lines

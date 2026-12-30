@@ -22,7 +22,6 @@ import tools.jackson.databind.annotation.JsonSerialize
 import de.jfachwert.KFachwert
 import de.jfachwert.pruefung.exception.LocalizedIllegalArgumentException
 import de.jfachwert.util.ToFachwertSerializer
-import org.apache.commons.lang3.StringUtils
 import java.util.*
 
 /**
@@ -158,7 +157,7 @@ open class ChatAccount(val chatDienst: ChatDienst, private val dienstName: Strin
         val NULL = ChatAccount(ChatDienst.SONSTIGER, "", "")
 
         private fun split(value: String): Array<String> {
-            val splitted = StringUtils.trimToEmpty(value).split(":\\s+".toPattern()).toTypedArray()
+            val splitted = value.trim().split(":\\s+".toPattern()).toTypedArray()
             if (splitted.size != 2) {
                 throw LocalizedIllegalArgumentException(value, "chat_service")
             }

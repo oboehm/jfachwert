@@ -265,7 +265,7 @@ open class PackedDecimal @JvmOverloads constructor(zahl: String, validator: KSim
          */
         @JvmStatic
         fun valueOf(zahl: String): PackedDecimal {
-            val trimmed = StringUtils.trimToEmpty(zahl)
+            val trimmed = zahl.trim()
             if (StringUtils.isEmpty(trimmed)) {
                 return EMPTY
             }

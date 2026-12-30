@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,6 @@ import de.jfachwert.pruefung.NullValidator
 import de.jfachwert.pruefung.exception.InvalidValueException
 import de.jfachwert.pruefung.exception.ValidationException
 import de.jfachwert.util.ToFachwertSerializer
-import org.apache.commons.lang3.StringUtils
 import tools.jackson.databind.annotation.JsonSerialize
 import java.util.logging.Level
 import java.util.logging.Logger
@@ -313,7 +312,7 @@ open class Anschrift @JvmOverloads constructor(
         }
 
         private fun split(anschrift: String): Array<Any?> {
-            val lines = StringUtils.trimToEmpty(anschrift).split("[,\\n$]".toPattern()).toTypedArray()
+            val lines = anschrift.trim().split("[,\\n$]".toPattern()).toTypedArray()
             if (lines.size < 2) {
                 throw InvalidValueException(anschrift, ADDRESS)
             }

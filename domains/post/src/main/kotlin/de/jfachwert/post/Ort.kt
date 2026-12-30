@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -39,8 +39,6 @@ import java.util.logging.Logger
  * @author oboehm
  * @since 0.2.0 (13.04.2017)
  */
-@JsonSerialize(using = ToStringSerializer::class)
-open class Ort
 /**
  * Hierueber kann ein Ort mit PLZ angelegt werden.
  *
@@ -48,6 +46,8 @@ open class Ort
  * @param name      Name des Ortes
  * @param validator Validator fuer die Ueberpruefung des Ortes
  */
+@JsonSerialize(using = ToStringSerializer::class)
+open class Ort
 @JvmOverloads constructor(private val plz: PLZ?, name: String, validator: KSimpleValidator<String> = VALIDATOR) : KFachwert {
 
     /**
@@ -238,7 +238,7 @@ open class Ort
         }
 
         private fun split(name: String): Array<String> {
-            val input = StringUtils.trimToEmpty(name)
+            val input = name.trim()
             val splitted = arrayOf("", input)
             if (input.contains(" ")) {
                 try {

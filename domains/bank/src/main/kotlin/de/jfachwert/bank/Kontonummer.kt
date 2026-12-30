@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,7 +21,6 @@ import de.jfachwert.AbstractNumericFachwert
 import de.jfachwert.KSimpleValidator
 import de.jfachwert.pruefung.exception.InvalidLengthException
 import de.jfachwert.pruefung.exception.InvalidValueException
-import org.apache.commons.lang3.StringUtils
 import java.util.*
 
 /**
@@ -31,7 +30,6 @@ import java.util.*
  * @author oboehm
  * @since 0.1.0
  */
-open class Kontonummer
 /**
  * Hier gehen wir davon aus, dass eine Kontonummer immer eine Zahl ist und
  * fuehrende Nullen keine Rollen spielen.
@@ -39,6 +37,7 @@ open class Kontonummer
  * @param nr        Kontnummer als Zahl
  * @param validator fuer die Pruefung
  */
+open class Kontonummer
 @JvmOverloads constructor(nr: Long, validator: KSimpleValidator<Long> = VALIDATOR) : AbstractNumericFachwert<Long, Kontonummer>(nr, validator) {
 
     /**
@@ -96,7 +95,7 @@ open class Kontonummer
          * @return die validierte Kontonummer zur Weiterverabeitung
          */
         fun validate(kontonr: String): String {
-            val normalized = StringUtils.trimToEmpty(kontonr)
+            val normalized = kontonr.trim()
             try {
                 validate(java.lang.Long.valueOf(normalized))
             } catch (nfe: NumberFormatException) {

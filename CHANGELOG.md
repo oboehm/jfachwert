@@ -8,6 +8,7 @@ Aus Gründen der Übersichtlichkeit sind bei älteren Versionen die einzelnen Pa
 
 ## [Planned]
 - auf Gradle 10 aktualisieren
+- Abhängigkeit zu commons-lang3 entfernen und dafür `Text` erweitern
 
 ## [Unreleased]
 ### Changed
