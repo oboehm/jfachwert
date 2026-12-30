@@ -22,7 +22,6 @@ import de.jfachwert.Text
 import de.jfachwert.post.Name
 import de.jfachwert.pruefung.NullValidator
 import de.jfachwert.pruefung.exception.InvalidValueException
-import org.apache.commons.lang3.StringUtils
 import java.util.*
 import java.util.regex.Pattern
 
@@ -95,7 +94,7 @@ open class EMailAdresse
      * @return z.B. "Max.Mustermann"
      */
     val localPart: String
-        get() = StringUtils.substringBeforeLast(email, "@")
+        get() = email.substringBeforeLast("@")
 
     /**
      * Der Domain Part, der hinter dem @-Zeichen steht und fuer den die
