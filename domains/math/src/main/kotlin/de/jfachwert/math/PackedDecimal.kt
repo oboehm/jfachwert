@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020 by Oliver Boehm
+ * Copyright (c) 2018-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,13 +17,12 @@
  */
 package de.jfachwert.math
 
-import tools.jackson.databind.annotation.JsonSerialize
-import tools.jackson.databind.ser.std.ToStringSerializer
 import de.jfachwert.KFachwert
 import de.jfachwert.KSimpleValidator
 import de.jfachwert.pruefung.NullValidator
 import de.jfachwert.pruefung.exception.LocalizedIllegalArgumentException
-import org.apache.commons.lang3.StringUtils
+import tools.jackson.databind.annotation.JsonSerialize
+import tools.jackson.databind.ser.std.ToStringSerializer
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.*
@@ -266,7 +265,7 @@ open class PackedDecimal @JvmOverloads constructor(zahl: String, validator: KSim
         @JvmStatic
         fun valueOf(zahl: String): PackedDecimal {
             val trimmed = zahl.trim()
-            if (StringUtils.isEmpty(trimmed)) {
+            if (trimmed.isEmpty()) {
                 return EMPTY
             }
             return if (trimmed.length == 1 && Character.isDigit(trimmed[0])) {

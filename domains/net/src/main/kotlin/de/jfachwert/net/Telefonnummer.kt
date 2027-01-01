@@ -24,7 +24,6 @@ import de.jfachwert.pruefung.LengthValidator
 import de.jfachwert.pruefung.NullValidator
 import de.jfachwert.pruefung.exception.InvalidValueException
 import org.apache.commons.lang3.RegExUtils
-import org.apache.commons.lang3.StringUtils
 import org.apache.commons.lang3.Strings
 import java.net.URI
 import java.util.*
@@ -130,7 +129,7 @@ open class Telefonnummer
             val parts = code.trim { it <= ' ' }.split("[ /-]|(\\(0\\))".toRegex()).toTypedArray()
             var vorwahl = parts[0]
             if (vorwahl.startsWith("+")) {
-                vorwahl = if (StringUtils.isBlank(parts[1])) parts[2] else parts[1]
+                vorwahl = if (parts[1].isBlank()) parts[2] else parts[1]
             }
             vorwahl = RegExUtils.removeAll(vorwahl, "[ \t+-/(\\(\\))]")
             return if (vorwahl.startsWith("0")) {

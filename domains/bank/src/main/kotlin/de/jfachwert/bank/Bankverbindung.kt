@@ -24,7 +24,6 @@ import de.jfachwert.pruefung.LengthValidator
 import de.jfachwert.pruefung.NullValidator
 import de.jfachwert.pruefung.exception.LocalizedIllegalArgumentException
 import de.jfachwert.util.ToFachwertSerializer
-import org.apache.commons.lang3.StringUtils
 import tools.jackson.databind.annotation.JsonSerialize
 import java.util.*
 
@@ -173,7 +172,7 @@ open class Bankverbindung
             val splitted = arrayOfNulls<String>(3)
             splitted[0] = stripSeparator(bankverbindung.substringBefore("IBAN"))
             splitted[1] = stripSeparator(bankverbindung.substringAfter("IBAN", ""))
-            if (StringUtils.isBlank(splitted[1])) {
+            if (splitted[1].isNullOrBlank()) {
                 throw LocalizedIllegalArgumentException(bankverbindung, "bank_account")
             }
             if (splitted[1]!!.contains("BIC")) {

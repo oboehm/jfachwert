@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,6 @@ import de.jfachwert.pruefung.exception.LocalizedIllegalArgumentException
 import de.jfachwert.pruefung.exception.ValidationException
 import de.jfachwert.util.ToFachwertSerializer
 import org.apache.commons.lang3.RegExUtils
-import org.apache.commons.lang3.StringUtils
 import tools.jackson.databind.annotation.JsonSerialize
 import java.math.BigInteger
 import java.util.*
@@ -377,7 +376,7 @@ open class Postfach : KFachwert {
         }
 
         private fun toNumber(number: String): Optional<BigInteger> {
-            if (StringUtils.isBlank(number)) {
+            if (number.isBlank()) {
                 return Optional.empty()
             }
             val unformatted = RegExUtils.replaceAll(number, "Postfach|\\s+", "")
@@ -389,7 +388,7 @@ open class Postfach : KFachwert {
         }
 
         private fun toOrt(ort: String): Ort {
-            if (StringUtils.isBlank(ort)) {
+            if (ort.isBlank()) {
                 return Ort.NULL
             } else {
                 return Ort(ort)

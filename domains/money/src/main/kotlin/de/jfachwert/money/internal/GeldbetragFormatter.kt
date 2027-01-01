@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020 by Oliver Boehm
+ * Copyright (c) 2018-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -182,7 +182,7 @@ class GeldbetragFormatter private constructor(
         return try {
             trimmed = Text.trim(StringUtils.remove(trimmed, currencyString))
             val n = BigDecimal(NumberValidator().validate(trimmed))
-            if (StringUtils.isNotEmpty(currencyString)) {
+            if (currencyString.isNotEmpty()) {
                 cry = toCurrency(currencyString)
             }
             getMonetaryAmount(cry, n)

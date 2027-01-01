@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -259,7 +259,7 @@ open class Adresse
 
         override fun validate(value: Triple<Ort, String, String>): Triple<Ort, String, String> {
             Ort.VALIDATOR.validate(value.first.toString())
-            if (StringUtils.isBlank(value.second)) {
+            if (value.second.isBlank()) {
                 throw InvalidValueException(value.second, "street")
             }
             validate(value.first, value.second, value.third, LengthValidator<String>(1))
@@ -271,7 +271,7 @@ open class Adresse
                 throw InvalidValueException(ort, "postal_code")
             }
             validator.validate(strasse)
-            if (StringUtils.isNotBlank(strasse) && StringUtils.isNotBlank(hausnummer) &&
+            if (strasse.isNotBlank() && hausnummer.isNotBlank() &&
                 Character.isDigit(strasse.trim { it <= ' ' }[0]) && Character.isLetter(hausnummer.trim { it <= ' ' }[0]) &&
                 strasse.length < hausnummer.length) {
                 throw InvalidValueException("$strasse $hausnummer", "values_exchanged")
