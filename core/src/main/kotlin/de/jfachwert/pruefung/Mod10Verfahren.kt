@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020 by Oliver Boehm
+ * Copyright (c) 2018-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,6 @@
 package de.jfachwert.pruefung
 
 import de.jfachwert.PruefzifferVerfahren
-import org.apache.commons.lang3.StringUtils
 
 /**
  * Das Modulo-10-Verfahren ist auch als Luhn-Alogorithmus oder Luhn-Formel
@@ -62,7 +61,7 @@ open class Mod10Verfahren(private val gewichtungUngerade: Int, private val gewic
      * @return true oder false
      */
     override fun isValid(wert: String): Boolean {
-        return if (StringUtils.length(wert) < 2) {
+        return if (wert.length < 2) {
             false
         } else {
             getPruefziffer(wert) == berechnePruefziffer(wert.substring(0, wert.length - 1))
