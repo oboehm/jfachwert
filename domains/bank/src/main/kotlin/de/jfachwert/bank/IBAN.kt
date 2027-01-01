@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,6 @@ import de.jfachwert.PruefzifferVerfahren
 import de.jfachwert.pruefung.LengthValidator
 import de.jfachwert.pruefung.Mod97Verfahren
 import de.jfachwert.pruefung.NullValidator
-import org.apache.commons.lang3.StringUtils
 import java.util.*
 
 /**
@@ -33,7 +32,6 @@ import java.util.*
  *
  * @author oboehm
  */
-open class IBAN
 /**
  * Dieser Konstruktor ist hauptsaechlich fuer abgeleitete Klassen gedacht,
  * damit diese das [PruefzifferVerfahren] ueberschreiben koennen.
@@ -43,6 +41,7 @@ open class IBAN
  * @param iban        die IBAN
  * @param pzVerfahren das verwendete PruefzifferVerfahren (optional)
  */
+open class IBAN
 @JvmOverloads constructor(iban: String, pzVerfahren: KSimpleValidator<String> = VALIDATOR) : AbstractFachwert<String, IBAN>(iban, pzVerfahren) {
 
     /**
@@ -147,7 +146,7 @@ open class IBAN
          * @return die IBAN in normalisierter Form (ohne Leerzeichen)
          */
         override fun validate(value: String): String {
-            val normalized = StringUtils.remove(value, ' ').uppercase()
+            val normalized = value.replace(" ", "").uppercase()
             LengthValidator.validate(normalized, 16, 34)
             when (normalized.substring(0, 2)) {
                 "AT" -> LengthValidator.validate(normalized, 20)

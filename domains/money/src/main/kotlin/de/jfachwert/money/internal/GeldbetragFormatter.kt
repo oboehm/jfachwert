@@ -180,7 +180,10 @@ class GeldbetragFormatter private constructor(
         var cry = Waehrung.DEFAULT_CURRENCY
         val currencyString = findCurrencyString(parts)
         return try {
-            trimmed = Text.trim(StringUtils.remove(trimmed, currencyString))
+            if (currencyString.isNotEmpty()) {
+                trimmed = trimmed.replace(currencyString, "")
+            }
+            trimmed = Text.trim(trimmed)
             val n = BigDecimal(NumberValidator().validate(trimmed))
             if (currencyString.isNotEmpty()) {
                 cry = toCurrency(currencyString)

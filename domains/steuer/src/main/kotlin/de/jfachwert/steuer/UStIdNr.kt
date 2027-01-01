@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2026 by Oliver Boehm
+ * Copyright (c) 2017-2027 by Oliver Boehm
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,16 +38,16 @@ import java.util.function.Function
  * @author oboehm
  * @since 0.1.0
  */
+/**
+ * Dieser Konstruktor ist hauptsaechlich fuer abgeleitete Klassen gedacht,
+ * damit diese das [PruefzifferVerfahren] ueberschreiben koennen.
+ * Man kann es auch verwenden, um das PruefzifferVerfahren abzuschalten,
+ * indem man das [de.jfachwert.pruefung.NoopVerfahren] verwendet.
+ *
+ * @param nr          die Umsatzsteuer-IdNr.
+ * @param pzVerfahren das verwendete PruefzifferVerfahren
+ */
 open class UStIdNr
-    /**
-     * Dieser Konstruktor ist hauptsaechlich fuer abgeleitete Klassen gedacht,
-     * damit diese das [PruefzifferVerfahren] ueberschreiben koennen.
-     * Man kann es auch verwenden, um das PruefzifferVerfahren abzuschalten,
-     * indem man das [de.jfachwert.pruefung.NoopVerfahren] verwendet.
-     *
-     * @param nr          die Umsatzsteuer-IdNr.
-     * @param pzVerfahren das verwendete PruefzifferVerfahren
-     */
     (nr: String, pzVerfahren: KSimpleValidator<String> = VALIDATOR) : Text(nr, pzVerfahren) {
 
     /**
@@ -80,7 +80,7 @@ open class UStIdNr
 
         override fun validate(value: String): String {
             val verfahren: PruefzifferVerfahren<String> = selectPruefzifferVerfahrenFor(value)
-            val unformatted = StringUtils.remove(value, ' ')
+            val unformatted = value.replace(" ", "")
             LengthValidator.validate(unformatted, 7, 14)
             verfahren.validate(unformatted.substring(2))
             return unformatted
